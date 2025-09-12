@@ -15,7 +15,6 @@ import jakarta.validation.constraints.Pattern;
 @NoArgsConstructor
 public class AlumnoRequestDto {
 
-    @NotNull(message = "ID cannot be null")
     private Long id;
 
     @NotBlank(message = "Nombre cannot be blank")

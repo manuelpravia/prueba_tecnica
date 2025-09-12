@@ -1,6 +1,7 @@
 package com.scotiabank.periferiait.infraestructure.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,9 +32,10 @@ public class AlumnoController {
     }
 
     @PostMapping
-    public Mono<AlumnoResponseDto> saveAlumno(@Valid @RequestBody AlumnoRequestDto alumnoRequestDto){
+    public Mono<ResponseEntity<AlumnoResponseDto>> saveAlumno(@Valid @RequestBody AlumnoRequestDto alumnoRequestDto){
         log.info("Registrando alumno: acontroller");
-        return alumnoService.saveAlumno(alumnoRequestDto);
+        return alumnoService.saveAlumno(alumnoRequestDto)
+        .map(ResponseEntity::ok);
     }
 }
 
