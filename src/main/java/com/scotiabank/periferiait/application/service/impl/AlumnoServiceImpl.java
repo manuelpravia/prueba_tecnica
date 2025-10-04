@@ -1,12 +1,10 @@
 package com.scotiabank.periferiait.application.service.impl;
 
-import java.lang.foreign.Linker.Option;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.scotiabank.periferiait.application.dto.AlumnoRequestDto;
 import com.scotiabank.periferiait.application.dto.AlumnoResponseDto;
@@ -46,8 +44,8 @@ public class AlumnoServiceImpl implements AlumnoService{
                     .doOnSuccess(alumn -> log.info("Alumno guardado con id: {}", alumn.getId()));
 
 
-        return Optional.ofNullable(alumnoRequestDto.getId())
-            .map(id -> alumnoRepository.findById(id)
+        return Optional.ofNullable(alumnoRequestDto.getDni())
+            .map(dni -> alumnoRepository.findAlumnoByDni(dni)
                 .flatMap(existing -> Mono.<AlumnoResponseDto>error(
                     new BusinessException("BS215", HttpStatus.CONFLICT, "El alumno ya existe")))
                 .switchIfEmpty(saveAlumn))

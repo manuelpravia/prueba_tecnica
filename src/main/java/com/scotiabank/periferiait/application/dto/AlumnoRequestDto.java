@@ -23,6 +23,10 @@ public class AlumnoRequestDto {
     @NotBlank(message = "Apellido cannot be blank")
     private String apellido;
 
+    @NotBlank(message = "DNI cannot be blank")
+    @Pattern(regexp = "^[0-9]{8}$", message = "DNI must be exactly 8 digits")
+    private String dni;
+
     @NotNull(message = "Edad cannot be null")
     @Min(value = 1, message = "Edad must be greater than 0")
     @Max(value = 120, message = "Edad must be less than or equal to 120")

@@ -30,8 +30,8 @@ public class AlumnoControllerTest {
     @Test
     @DisplayName("POST /api/v1/alumno - registrar alumno")
     void saveAlumno() {
-        AlumnoRequestDto request = new AlumnoRequestDto(1L, "Rodrigo", "Rivera", 20, "activo");
-        AlumnoResponseDto response = new AlumnoResponseDto(1L, "Rodrigo", "Rivera", 20, "activo");
+        AlumnoRequestDto request = new AlumnoRequestDto(1L, "Rodrigo", "Rivera", "76878987", 20, "activo");
+        AlumnoResponseDto response = new AlumnoResponseDto(1L, "Rodrigo", "Rivera", "76878987", 20, "activo");
 
         Mockito.when(alumnoService.saveAlumno(request)).thenReturn(Mono.just(response));
 
@@ -43,7 +43,7 @@ public class AlumnoControllerTest {
                 .expectStatus().isOk()
                 .expectBody(AlumnoResponseDto.class)
                 .value(alumno -> {
-                    assert alumno.getId().equals(1L);
+                    assert alumno.getDni().equals("76878987");
                     assert alumno.getNombre().equals("Rodrigo");
                 });
     }
@@ -51,7 +51,7 @@ public class AlumnoControllerTest {
     @Test
     @DisplayName("POST /api/v1/alumno - error por alumno duplicado")
     void saveAlumnoDuplicado() {
-        AlumnoRequestDto request = new AlumnoRequestDto(1L, "Rodrigo", "Rivera", 20, "activo");
+        AlumnoRequestDto request = new AlumnoRequestDto(1L, "Rodrigo", "Rivera", "78765670", 20, "activo");
 
         Mockito.when(alumnoService.saveAlumno(request))
             .thenReturn(Mono.error(new BusinessException(
@@ -70,8 +70,8 @@ public class AlumnoControllerTest {
     @Test
     @DisplayName("GET /api/v1/alumno - obtener todos los alumnos activos")
     void getAllAlumno() {
-        AlumnoResponseDto alumno1 = new AlumnoResponseDto(1L, "Rodrigo", "Rivera", 20, "activo");
-        AlumnoResponseDto alumno2 = new AlumnoResponseDto(2L, "Ana", "Perez", 22, "activo");
+        AlumnoResponseDto alumno1 = new AlumnoResponseDto(1L, "Rodrigo", "Rivera", "78765670", 20, "activo");
+        AlumnoResponseDto alumno2 = new AlumnoResponseDto(2L, "Ana", "Perez", "78765670", 22, "activo");
 
         Mockito.when(alumnoService.getAllAlumno()).thenReturn(Flux.just(alumno1, alumno2));
 
